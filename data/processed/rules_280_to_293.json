@@ -1,0 +1,72 @@
+[
+  {
+    "rule_number": "280",
+    "rule_title": "Default by plaintiff or applicant",
+    "rule_body": "(1) If— (a) the plaintiff or applicant is required to take a step required by these rules or comply with an order of the court within a stated time; and (b) the plaintiff or applicant does not do what is required within the time stated for doing the act; a defendant or respondent in the proceeding may apply to the court for an order dismissing the proceeding for want of prosecution. (2) The court may dismiss the proceeding or make another order it considers appropriate. (3) An order dismissing the proceeding for want of prosecution may be set aside only on appeal or if the parties agree to it being set aside. (4) Despite subrule (3), the court may vary or set aside an order dismissing the proceeding for want of prosecution made in the absence of the plaintiff or applicant, on terms the court considers appropriate, and without the need for an appeal."
+  },
+  {
+    "rule_number": "281",
+    "rule_title": "Application of div 2",
+    "rule_body": "(1) This division applies if a defendant in a proceeding started by claim has not filed a notice of intention to defend and the time allowed under rule 137 to file the notice has ended. (2) This division also applies if a defendant in a proceeding started by claim files a conditional notice of intention to defend that becomes an unconditional notice of intention to defend and the defendant does not file a defence within the time required under rule 144 (6)."
+  },
+  {
+    "rule_number": "282",
+    "rule_title": "Service must be proved",
+    "rule_body": "A plaintiff must prove service of a claim on a defendant in default before judgment may be given under this division against the defendant."
+  },
+  {
+    "rule_number": "283",
+    "rule_title": "Judgment by default—debt or liquidated demand",
+    "rule_body": "(1) This rule applies if the plaintiff’s claim against the defendant in default is for a debt or liquidated demand, with or without interest. (2) The plaintiff may file a request for judgment for an amount not more than the amount claimed, together with— (a) if interest is claimed—interest calculated, to the date of judgment, at the rate specified in the claim or in a practice direction for the Civil Proceedings Act 2011 , section 58 ; and (b) the following costs— (i) costs for issuing the claim; (ii) costs for obtaining judgment; (iii) any other fees and payments, to the extent they have been reasonably incurred and paid. (3) If the plaintiff files a request for judgment under subrule (2), the court, as constituted by a registrar, may give judgment. (4) For this rule, a debt or liquidated demand includes interest if the rate of interest is— (a) limited to the rate specified in, and calculated in accordance with, an agreement; or (b) not higher than the rate specified in a practice direction for the Civil Proceedings Act 2011 , section 58 . (5) Subrules (6) to (8) apply if interest is claimed under the Civil Proceedings Act 2011 , section 58 . (6) If the plaintiff elects to abandon the claim for the interest, the claim is taken to be a claim for the debt or liquidated demand without interest. (7) If the plaintiff elects to accept interest at a rate not higher than that specified in a practice direction for any period mentioned in the direction, the registrar may award interest under the direction, whether or not the defendant has paid the debt or liquidated demand after the proceeding is started. (8) If the plaintiff seeks to recover a higher rate of interest than that specified in a practice direction for any period mentioned in the direction, the court may— (a) decide the interest, if any, that is recoverable; and (b) direct that judgment be given for the interest, whether or not the defendant has paid the debt or liquidated demand after the proceeding is started; and (c) direct that judgment be given against the defendant under this rule. (9) If the period for which interest is to be awarded is not specified in the statement of claim, interest is recoverable only from the date of the issue of the claim. (10) If the court as constituted by a registrar is considering whether to give judgment, the registrar is not required to consider the merits of the plaintiff’s claim against the defendant. Note— Under rule 982 , the matter could be referred to a judge or magistrate for disposal, or for consideration and referral back, if the circumstances set out in that rule apply."
+  },
+  {
+    "rule_number": "284",
+    "rule_title": "Judgment by default—unliquidated damages",
+    "rule_body": "(1) This rule applies if the plaintiff’s claim against the defendant in default is for unliquidated damages, with or without another claim. (2) The plaintiff may file a request for a judgment conditional on the assessment of damages by the court under chapter 13 , part 8 , and for costs. (3) If the plaintiff files a request for judgment under subrule (2), the court, as constituted by a registrar, may give judgment. (4) The court, as constituted by a registrar, must nominate under rule 507 the court that is to do the assessment."
+  },
+  {
+    "rule_number": "285",
+    "rule_title": "Judgment by default—detention of goods",
+    "rule_body": "(1) This rule applies if the plaintiff’s claim for relief against a defendant in default is for the detention of goods only. (2) The plaintiff may file a request for judgment against the defendant, within the limits of the plaintiff’s claim for relief, either— (a) for the return of the goods or the value of the goods conditional on assessment under chapter 13 , part 8 and for costs; or (b) for the value of the goods conditional on assessment under chapter 13 , part 8 and for costs. (3) If the plaintiff files a request for judgment under subrule (2), the court, as constituted by a registrar, may give judgment in accordance with the request. (4) The court, as constituted by a registrar, must nominate under rule 507 the court that is to do the assessment. (5) If the plaintiff seeks an order for the return of specified goods, the plaintiff must apply to the court for the order."
+  },
+  {
+    "rule_number": "286",
+    "rule_title": "Judgment by default—recovery of possession of land",
+    "rule_body": "(1) This rule applies if the plaintiff’s claim for relief against a defendant in default is for the recovery of possession of land only. (2) The plaintiff may file a request for a judgment for— (a) recovery of possession of the land as against the defendant; and (b) the following costs— (i) costs for issuing the claim; (ii) costs for obtaining judgment; (iii) any other fees and payments, to the extent they have been reasonably incurred and paid. (3) If the plaintiff files a request for judgment under subrule (2), the court, as constituted by a registrar, may give judgment. (4) However, the plaintiff is not entitled to the judgment if the plaintiff’s claim is for delivery of possession under a mortgage. (5) If the court as constituted by a registrar is considering whether to give judgment, the registrar is not required to consider the merits of the plaintiff’s claim against the defendant. Note— Under rule 982 , the matter could be referred to a judge or magistrate for disposal, or for consideration and referral back, if the circumstances set out in that rule apply."
+  },
+  {
+    "rule_number": "287",
+    "rule_title": "Judgment by default—mixed claims",
+    "rule_body": "(1) This rule applies if the plaintiff’s claims for relief against a defendant in default include 2 or more of the claims for relief mentioned in rules 283 to 286 , and no other claim. (2) The plaintiff is entitled to a judgment against the defendant on all or any of the claims for relief the plaintiff could request under those rules if that were the plaintiff’s only claim for relief against the defendant."
+  },
+  {
+    "rule_number": "288",
+    "rule_title": "Judgment by default—other claims",
+    "rule_body": "(1) This rule applies if a defendant is in default and the plaintiff is not entitled to apply for judgment under rule 283 , 284 , 285 or 286 . (2) The plaintiff may apply to the court for a judgment. (3) On the application, the court may give the judgment it considers is justified on the pleadings even if the judgment was not claimed."
+  },
+  {
+    "rule_number": "289",
+    "rule_title": "Judgment by default—costs only",
+    "rule_body": "(1) This rule applies if, under this division, the plaintiff is entitled to judgment against a defendant in default and the defendant satisfies the plaintiff’s claim for relief. (2) The plaintiff may file a request for a judgment against the defendant for costs alone. (3) If the plaintiff files a request for judgment under subrule (2), the court, as constituted by a registrar, may give judgment."
+  },
+  {
+    "rule_number": "290",
+    "rule_title": "Setting aside judgment by default and enforcement",
+    "rule_body": "The court may set aside or amend a judgment by default under this division, and any enforcement of it, on terms, including terms about costs and the giving of security, the court considers appropriate."
+  },
+  {
+    "rule_number": "291",
+    "rule_title": "Application of pt 2",
+    "rule_body": "This part applies to any proceeding."
+  },
+  {
+    "rule_number": "292",
+    "rule_title": "Summary judgment for plaintiff",
+    "rule_body": "(1) A plaintiff may, at any time after a defendant files a notice of intention to defend, apply to the court under this part for judgment against the defendant. (2) If the court is satisfied that— (a) the defendant has no real prospect of successfully defending all or a part of the plaintiff’s claim; and (b) there is no need for a trial of the claim or the part of the claim; the court may give judgment for the plaintiff against the defendant for all or the part of the plaintiff’s claim and may make any other order the court considers appropriate."
+  },
+  {
+    "rule_number": "293",
+    "rule_title": "Summary judgment for defendant",
+    "rule_body": "(1) A defendant may, at any time after filing a notice of intention to defend, apply to the court under this part for judgment against a plaintiff. (2) If the court is satisfied— (a) the plaintiff has no real prospect of succeeding on all or a part of the plaintiff’s claim; and (b) there is no need for a trial of the claim or the part of the claim; the court may give judgment for the defendant against the plaintiff for all or the part of the plaintiff’s claim and may make any other order the court considers appropriate."
+  }
+]
