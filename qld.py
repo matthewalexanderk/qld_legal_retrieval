@@ -1,5 +1,6 @@
 import sys
 import json
+from pathlib import Path
 from bs4 import BeautifulSoup
 
 # arg version
@@ -8,8 +9,15 @@ from bs4 import BeautifulSoup
 # with open(file_path, "r", encoding="utf-8") as file:
 #     soup = BeautifulSoup(file, "html.parser")
 
-# hardcoded path
-with open('/workspaces/qld_legal_retrieval/data/raw/Uniform Civil Procedure Rules 1999 - Queensland Legislation - Queensland Government.html', "r", encoding="utf-8") as file:
+repo_root = Path(__file__).resolve().parent
+raw_html_path = (
+    repo_root
+    / "data"
+    / "raw"
+    / "Uniform Civil Procedure Rules 1999 - Queensland Legislation - Queensland Government.html"
+)
+
+with raw_html_path.open("r", encoding="utf-8") as file:
     soup = BeautifulSoup(file, "html.parser")
 
 if soup.title:
@@ -20,8 +28,10 @@ headings = soup.find_all("p", class_="HeadingParagraph")
 
 print(len(headings))
 
-# filter by rule number
-target_rules = {str(i) for i in range(280,294)}
+# filter by rule number. if range, last number is inclusive
+start_rule = 280
+end_rule = 293
+target_rules = {str(i) for i in range(start_rule, end_rule + 1)}
 metadata = []
 for head in headings:
     rule_num = head.find("b", class_="HeadingStyle")
@@ -40,13 +50,43 @@ for head in headings:
             print(rule_body)
             metadata.append({"rule_number": rule_num, "rule_title": rule_title, "rule_body": rule_body})
             print()
-
 print(len(metadata))
 
-with open("/workspaces/qld_legal_retrieval/data/processed/rules_280_to_293.json", "w", encoding="utf-8") as file:
+output_dir = repo_root / "data" / "processed"
+output_dir.mkdir(parents=True, exist_ok=True)
+output_path = output_dir / f"rules_{start_rule}_to_{end_rule}.json"
+
+with output_path.open("w", encoding="utf-8") as file:
     json.dump(metadata, file, indent=2, ensure_ascii=False)
 
+with output_path.open("r", encoding="utf-8") as file:
+    loaded_records = json.load(file)
+    errors = []
+    required_keys = ["rule_number", "rule_title", "rule_body"]
+    if isinstance(loaded_records, list): 
+        if len(loaded_records) != len(target_rules):
+            errors.append(f"Number of records ({len(loaded_records)}) does not match expected ({len(target_rules)})")
+        for i, record in enumerate(loaded_records):
+            if isinstance(record, dict):
+                for key in required_keys:
+                    if key not in record:
+                        errors.append(f"Record {i}, missing required key '{key}'.")
+                    else:
+                        value = record[key]
+                        if not isinstance(value, str):
+                            errors.append(f"non string error for record {i} and key {key}")
+                        else:
+                            if not value.strip():
+                                errors.append(f"empty/whitespace only error for record {i} and key {key}")
+                            if "\xa0" in value:
+                                errors.append(f"Non breaking space error for record {i} and key {key}")
+            else:
+                errors.append(f"record {i} is not a dict.")
+    else:
+        errors.append(f"Loaded JSON is not a list")
 
-
-        
+    if not errors:
+        print("Records pass key inspection")
+    else:
+        print(errors)
         
