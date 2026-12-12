@@ -74,14 +74,14 @@ with output_path.open("r", encoding="utf-8") as file:
                     else:
                         value = record[key]
                         if not isinstance(value, str):
-                            errors.append(f"non string error for record {i} and key {key}")
+                            errors.append(f"Non-string error for record {i} and key {key}")
                         else:
                             if not value.strip():
-                                errors.append(f"empty/whitespace only error for record {i} and key {key}")
+                                errors.append(f"Empty/whitespace only error for record {i} and key {key}")
                             if "\xa0" in value:
                                 errors.append(f"Non breaking space error for record {i} and key {key}")
             else:
-                errors.append(f"record {i} is not a dict.")
+                errors.append(f"Record {i} is not a dict.")
     else:
         errors.append(f"Loaded JSON is not a list")
 
