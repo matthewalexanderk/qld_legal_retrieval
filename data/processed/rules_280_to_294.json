@@ -2,7 +2,7 @@
   {
     "rule_number": "280",
     "rule_title": "Default by plaintiff or applicant",
-    "rule_body": "(1) If— (a) the plaintiff or applicant is required to take a step required by these rules or comply with an order of the court within a stated time; and (b) the plaintiff or applicant does not do what is required within the time stated for doing the act; a defendant or respondent in the proceeding may apply to the court for an order dismissing the proceeding for want of prosecution. (2) The court may dismiss the proceeding or make another order it considers appropriate. (3) An order dismissing the proceeding for want of prosecution may be set aside only on appeal or if the parties agree to it being set aside. (4) Despite subrule (3), the court may vary or set aside an order dismissing the proceeding for want of prosecution made in the absence of the plaintiff or applicant, on terms the court considers appropriate, and without the need for an appeal."
+    "rule_body": "(1) If— (a) the plaintiff or applicant is required to take a step required by these rules or comply with an order of the court within a stated time; and (b) the plaintiff or applicant does not do what is required within the time stated for doing the act; a defendant or respondent in the proceeding may apply to the court for an order dismissing the proceeding for want of prosecution. (2) The court may dismiss the proceeding or make another order it considers appropriate. (3) An order dismissing the proceeding for want of prosecution may be set aside only on appeal or if the parties agree to it being set aside. (4) Despite subrule (3), the court may vary or set aside an order dismissing the proceeding for want of prosecution made in the absence of the plaintiff or applicant, on terms the court considers appropriate, and without the need for an appeal. Division 2 Proceedings started by claim"
   },
   {
     "rule_number": "281",
@@ -52,12 +52,12 @@
   {
     "rule_number": "290",
     "rule_title": "Setting aside judgment by default and enforcement",
-    "rule_body": "The court may set aside or amend a judgment by default under this division, and any enforcement of it, on terms, including terms about costs and the giving of security, the court considers appropriate."
+    "rule_body": "The court may set aside or amend a judgment by default under this division, and any enforcement of it, on terms, including terms about costs and the giving of security, the court considers appropriate. Part 2 Summary judgment Division 1 Application"
   },
   {
     "rule_number": "291",
     "rule_title": "Application of pt 2",
-    "rule_body": "This part applies to any proceeding."
+    "rule_body": "This part applies to any proceeding. Division 2 Applying for summary judgment"
   },
   {
     "rule_number": "292",
@@ -68,5 +68,10 @@
     "rule_number": "293",
     "rule_title": "Summary judgment for defendant",
     "rule_body": "(1) A defendant may, at any time after filing a notice of intention to defend, apply to the court under this part for judgment against a plaintiff. (2) If the court is satisfied— (a) the plaintiff has no real prospect of succeeding on all or a part of the plaintiff’s claim; and (b) there is no need for a trial of the claim or the part of the claim; the court may give judgment for the defendant against the plaintiff for all or the part of the plaintiff’s claim and may make any other order the court considers appropriate."
+  },
+  {
+    "rule_number": "294",
+    "rule_title": "Claims not disposed of",
+    "rule_body": "(1) The making of orders under this part that does not dispose of all claims in issue in a proceeding does not prevent the continuation of any part of the proceeding not disposed of by the orders. (2) A second or later application under this part may be made with the court’s leave. Division 3 Evidence"
   }
 ]

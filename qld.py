@@ -28,28 +28,49 @@ headings = soup.find_all("p", class_="HeadingParagraph")
 
 print(len(headings))
 
-# filter by rule number. if range, last number is inclusive
+# filter by rule number. last rule number is inclusive
 start_rule = 280
-end_rule = 293
+end_rule = 294
 target_rules = {str(i) for i in range(start_rule, end_rule + 1)}
-metadata = []
-for head in headings:
-    rule_num = head.find("b", class_="HeadingStyle")
-    rule_title = head.find("span", class_="HeadingName")
-    rule_body = head.find_next_sibling()
-    if rule_num and rule_title and rule_body:
-        rule_num = " ".join(rule_num.get_text(" ", strip=True).split())
-        if rule_num in target_rules:
-            print(rule_num)
-            rule_title = " ".join(rule_title.get_text(" ", strip=True).split())
-            print(rule_title)
-            notes = rule_body.find_all("blockquote", class_="view-history-note")
-            for note in notes:
+
+metadata = [] # stores parsed rule dicts (rule_number, rule_title, rule_body)
+for head in headings: # loops through each rule heading element
+    rule_num = head.find("b", class_="HeadingStyle") # rule number tag inside heading
+    rule_title = head.find("span", class_="HeadingName") # rule title tag inside heading
+    body_parts = [] # collects cleaned text from each sibling belonging to this rule
+    if not rule_num or not rule_title: # skip if either required heading tag is missing
+        continue
+    for sibling in head.find_next_siblings(): # walk following sibling elements after head
+        # stop at the next rule heading; assembling and saving happens after this loop
+        if sibling.name == "p" and ("HeadingParagraph" in sibling.get("class", [])):
+            break
+        # otherwise, clean this sibling element and keep its text for the current rule in body_parts
+        else:
+            notes = sibling.find_all("blockquote", class_="view-history-note") # find history notes
+            for note in notes: # remove history notes from the parsed tree
                 note.decompose()
-            rule_body = " ".join(rule_body.get_text(" ", strip=True).split())
-            print(rule_body)
-            metadata.append({"rule_number": rule_num, "rule_title": rule_title, "rule_body": rule_body})
-            print()
+            sibling_text = " ".join(sibling.get_text(" ", strip=True).split()) # normalise whitespace
+            if sibling_text: # append only non-empty text
+                body_parts.append(sibling_text)
+
+    # join collected sibling text and normalize rule number and title strings
+    rule_body = " ".join(body_parts)
+    rule_num = " ".join(rule_num.get_text(" ", strip=True).split())
+    rule_title = " ".join(rule_title.get_text(" ", strip=True).split())
+
+    # skip incomplete rules; warn if a rule in target_rules is missing a field
+    if not rule_num or not rule_title or not rule_body:
+        if rule_num in target_rules:
+            print(f"Warning: skipping rule {rule_num} due to missing or empty fields.")
+        continue
+    
+    if rule_num in target_rules: # keep and print only rules in the target range
+        print(rule_num)
+        print(rule_title)
+        print(rule_body)
+        metadata.append({"rule_number": rule_num, "rule_title": rule_title, "rule_body": rule_body})
+        print()
+        
 print(len(metadata))
 
 output_dir = repo_root / "data" / "processed"
@@ -64,10 +85,10 @@ with output_path.open("r", encoding="utf-8") as file:
     errors = []
     required_keys = ["rule_number", "rule_title", "rule_body"]
     if isinstance(loaded_records, list): 
-        if len(loaded_records) != len(target_rules):
-            errors.append(f"Number of records ({len(loaded_records)}) does not match expected ({len(target_rules)})")
         for i, record in enumerate(loaded_records):
             if isinstance(record, dict):
+                if record.get("rule_number") not in target_rules:
+                    errors.append(f"Record {i} has unexpected rule_number '{record.get('rule_number')}'.")
                 for key in required_keys:
                     if key not in record:
                         errors.append(f"Record {i}, missing required key '{key}'.")
@@ -89,4 +110,17 @@ with output_path.open("r", encoding="utf-8") as file:
         print("Records pass key inspection")
     else:
         print(errors)
-        
+        print(len(errors))
+
+# chunking
+
+if not errors:
+    for index, record in enumerate(loaded_records):
+        rule_num = record.get("rule_number", "")
+        rule_title = record.get("rule_title", "")
+        rule_body = record.get("rule_body", "")
+
+
+else:
+    print(f"Address errors before beginning chunking.")
+
