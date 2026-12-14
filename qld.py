@@ -129,12 +129,12 @@ for elements in soup.find_all(["div", "p"], class_=["ChapterHeadingParagraph", "
         print(current_part)
         print(current_div)
         metadata.append({
-            "rule_number": rule_num,
-            "rule_title": rule_title,
-            "rule_body": rule_body,
             "chapter": current_chapter.copy() if current_chapter else None,
             "part": current_part.copy() if current_part else None,
             "division": current_div.copy() if current_div else None,
+            "rule_number": rule_num,
+            "rule_title": rule_title,
+            "rule_body": rule_body,
         })
 
 print(len(metadata))
