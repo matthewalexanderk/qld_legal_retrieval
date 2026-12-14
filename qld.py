@@ -122,12 +122,12 @@ for elements in soup.find_all(["div", "p"], class_=["ChapterHeadingParagraph", "
         continue
     
     if rule_num in target_rules: # keep and print only rules in the target range
-        print(rule_num)
-        print(rule_title)
-        print(rule_body)
         print(current_chapter)
         print(current_part)
         print(current_div)
+        print(rule_num)
+        print(rule_title)
+        print(rule_body)
         metadata.append({
             "chapter": current_chapter.copy() if current_chapter else None,
             "part": current_part.copy() if current_part else None,
@@ -178,12 +178,3 @@ with output_path.open("r", encoding="utf-8") as file:
         print(len(errors))
 
 # chunking
-
-if not errors:
-    for index, record in enumerate(loaded_records):
-        rule_num = record.get("rule_number", "")
-        rule_title = record.get("rule_title", "")
-        rule_body = record.get("rule_body", "")
-else:
-    print(f"Address errors before beginning chunking.")
-
