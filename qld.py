@@ -1,6 +1,7 @@
 import sys
 import json
 from pathlib import Path
+from typing import List
 from bs4 import BeautifulSoup
 
 # arg version
@@ -177,4 +178,29 @@ with output_path.open("r", encoding="utf-8") as file:
     else:
         print(len(errors))
 
-# chunking
+# # chunking
+def get_chunks(records: List[dict], chunk_size: int, overlap_percent: float) -> List[dict]:
+
+    overlap_size = int(chunk_size * overlap_percent)
+    if chunk_size <= 0:
+        raise ValueError("Chunk size cannot be 0 or a negative number.")
+    
+    elif overlap_percent < 0:
+        raise ValueError("Overlap percent cannot be a negative number.")
+
+    elif overlap_size >= chunk_size:
+        raise ValueError("Overlap size cannot be greater than the chunk size.")
+    
+    step_size = chunk_size - overlap_size
+    chunks = []
+
+    for record in records:
+        base_context = record.copy()
+        if len(record["rule_body"]) < chunk_size:
+            chunk = {"chunk_index": 1, "chunk_text": record["rule_body"]}
+            
+
+            
+
+
+
