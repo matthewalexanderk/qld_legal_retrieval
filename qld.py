@@ -181,23 +181,42 @@ with output_path.open("r", encoding="utf-8") as file:
 # # chunking
 def get_chunks(records: List[dict], chunk_size: int, overlap_percent: float) -> List[dict]:
 
-    overlap_size = int(chunk_size * overlap_percent)
     if chunk_size <= 0:
         raise ValueError("Chunk size cannot be 0 or a negative number.")
     
     elif overlap_percent < 0:
         raise ValueError("Overlap percent cannot be a negative number.")
 
-    elif overlap_size >= chunk_size:
-        raise ValueError("Overlap size cannot be greater than the chunk size.")
-    
+    elif overlap_percent >= 1:
+        raise ValueError("Overlap percent cannot be greater than or equal to 1.")
+
+    overlap_size = int(chunk_size * overlap_percent)
+    if overlap_size >= chunk_size:
+        raise ValueError("Overlap size cannot be greater than or equal to the chunk size.")
+
     step_size = chunk_size - overlap_size
     chunks = []
 
     for record in records:
         base_context = record.copy()
-        if len(record["rule_body"]) < chunk_size:
-            chunk = {"chunk_index": 1, "chunk_text": record["rule_body"]}
+        if len(record["rule_body"]) <= chunk_size:
+            chunk = {**base_context, "chunk_index": 1, "chunk_text": record["rule_body"]}
+            chunks.append(chunk)
+        else:
+            chunk_index = 1
+            start = 0
+            while start < len(record["rule_body"]):
+                text_slice = record["rule_body"][start:start+chunk_size]
+                chunk = {**base_context, "chunk_index": chunk_index, "chunk_text": text_slice}
+                chunks.append(chunk)
+
+                chunk_index += 1
+                start += step_size
+
+    return chunks
+
+
+
             
 
             
