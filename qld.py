@@ -199,6 +199,7 @@ def get_chunks(records: List[dict], chunk_size: int, overlap_percent: float) -> 
 
     for record in records:
         base_context = record.copy()
+        base_context.pop("rule_body", None)
         if len(record["rule_body"]) <= chunk_size:
             chunk = {**base_context, "chunk_index": 1, "chunk_text": record["rule_body"]}
             chunks.append(chunk)
@@ -215,7 +216,11 @@ def get_chunks(records: List[dict], chunk_size: int, overlap_percent: float) -> 
 
     return chunks
 
-
+chunks_result = get_chunks(records=loaded_records, chunk_size=700, overlap_percent=0.2)
+print()
+print(chunks_result[0])
+print()
+print(chunks_result[1])  # Print the first chunk for inspection
 
             
 
